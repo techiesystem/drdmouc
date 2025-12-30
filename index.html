@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Deal-ready Demo Accelerators</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #e4edf5 100%);
+            color: #333;
+            line-height: 1.6;
+            padding: 20px;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding: 30px 20px;
+            background: linear-gradient(90deg, #005a9e 0%, #0078d4 100%);
+            color: white;
+            border-radius: 12px;
+            box-shadow: 0 8px 20px rgba(0, 88, 158, 0.2);
+        }
+        
+        h1 {
+            font-size: 2.8rem;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+        
+        .subtitle {
+            font-size: 1.4rem;
+            opacity: 0.9;
+            font-weight: 300;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .description {
+            max-width: 900px;
+            margin: 30px auto;
+            text-align: center;
+            font-size: 1.1rem;
+            color: #555;
+            background-color: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            border-left: 5px solid #0078d4;
+        }
+        
+        .scenarios-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+        
+        .scenario-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            position: relative;
+        }
+        
+        .scenario-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 25px rgba(0, 0, 0, 0.12);
+        }
+        
+        .scenario-card:nth-child(odd) {
+            border-top: 4px solid #0078d4;
+        }
+        
+        .scenario-card:nth-child(even) {
+            border-top: 4px solid #107c10;
+        }
+        
+        .scenario-number {
+            position: absolute;
+            top: 0;
+            left: 0;
+            background: #0078d4;
+            color: white;
+            font-weight: bold;
+            padding: 8px 15px;
+            border-radius: 0 0 12px 0;
+            font-size: 1.2rem;
+        }
+        
+        .scenario-content {
+            padding: 25px 20px 20px;
+        }
+        
+        .scenario-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: #005a9e;
+            min-height: 60px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .tech-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 15px;
+        }
+        
+        .tag {
+            background: #f0f7ff;
+            color: #005a9e;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+        
+        .ai-tag {
+            background: #e7f5e9;
+            color: #107c10;
+        }
+        
+        .fabric-tag {
+            background: #f2e6ff;
+            color: #6b2d9a;
+        }
+        
+        .category {
+            display: inline-block;
+            margin-top: 15px;
+            padding: 5px 15px;
+            background: #f8f9fa;
+            border-radius: 5px;
+            font-size: 0.85rem;
+            color: #666;
+            border-left: 3px solid #0078d4;
+        }
+        
+        .filter-container {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin: 30px 0;
+        }
+        
+        .filter-btn {
+            padding: 10px 20px;
+            background: white;
+            border: 2px solid #e0e0e0;
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: 600;
+            color: #555;
+            transition: all 0.3s;
+        }
+        
+        .filter-btn:hover, .filter-btn.active {
+            background: #0078d4;
+            color: white;
+            border-color: #0078d4;
+        }
+        
+        .scenario-details {
+            margin-top: 15px;
+            font-size: 0.9rem;
+            color: #666;
+            line-height: 1.5;
+            display: none;
+        }
+        
+        .expanded .scenario-details {
+            display: block;
+        }
+        
+        .scenario-icon {
+            font-size: 2.2rem;
+            color: #0078d4;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+        
+        .footer {
+            text-align: center;
+            margin-top: 50px;
+            padding: 20px;
+            color: #666;
+            font-size: 0.9rem;
+            border-top: 1px solid #e0e0e0;
+        }
+        
+        .stats {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 30px 0;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .stat-item {
+            text-align: center;
+            padding: 15px;
+            min-width: 150px;
+        }
+        
+        .stat-number {
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: #0078d4;
+        }
+        
+        .stat-label {
+            font-size: 1rem;
+            color: #666;
+            margin-top: 5px;
+        }
+        
+        .highlight {
+            background: #fff8e1;
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-weight: 600;
+        }
+        
+        @media (max-width: 768px) {
+            .scenarios-container {
+                grid-template-columns: 1fr;
+            }
+            
+            h1 {
+                font-size: 2.2rem;
+            }
+            
+            .subtitle {
+                font-size: 1.1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-rocket"></i> Deal-ready Demo Accelerators</h1>
+            <p class="subtitle">Select the best solution architecture for your customer scenario</p>
+        </header>
+        
+        <div class="description">
+            <p>These 20 pre-built demo accelerators showcase Microsoft technologies solving real-world business challenges. Each accelerator is designed to demonstrate specific capabilities and can be quickly customized for customer presentations.</p>
+            <p>Click on any scenario to see more details about the solution architecture.</p>
+        </div>
+        
+        <div class="stats">
+            <div class="stat-item">
+                <div class="stat-number">20</div>
+                <div class="stat-label">Pre-built Scenarios</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">6</div>
+                <div class="stat-label">AI-Powered Solutions</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">5</div>
+                <div class="stat-label">Fabric Integrations</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">4</div>
+                <div class="stat-label">Retail Focused</div>
+            </div>
+        </div>
+        
+        <div class="filter-container">
+            <button class="filter-btn active" data-filter="all">All Scenarios</button>
+            <button class="filter-btn" data-filter="ai">AI & Generative AI</button>
+            <button class="filter-btn" data-filter="fabric">Microsoft Fabric</button>
+            <button class="filter-btn" data-filter="retail">Retail Solutions</button>
+            <button class="filter-btn" data-filter="agent">Agent Solutions</button>
+        </div>
+        
+        <div class="scenarios-container" id="scenariosContainer">
+            <!-- Scenarios will be dynamically generated -->
+        </div>
+        
+        <div class="footer">
+            <p>Demo Accelerators powered by Microsoft Technologies • Last updated: 2025</p>
+            <p>These accelerators are designed to reduce solution demonstration preparation time by up to 70%.</p>
+        </div>
+    </div>
+
+    <script>
+        // Scenario data with additional details
+        const scenarios = [
+            {
+                id: 1,
+                title: "Multi-Tenant Agent with Generative AI",
+                description: "A scalable multi-tenant solution leveraging generative AI to provide personalized responses across different customer environments.",
+                category: "AI",
+                tags: ["Generative AI", "Multi-Tenant", "Azure OpenAI"],
+                icon: "fas fa-robot"
+            },
+            {
+                id: 2,
+                title: "Multi-lingual Voice Bot (Teams)",
+                description: "Voice-enabled chatbot integrated with Microsoft Teams supporting multiple languages for global enterprise communication.",
+                category: "AI",
+                tags: ["Voice Bot", "Teams", "Multi-lingual"],
+                icon: "fas fa-microphone-alt"
+            },
+            {
+                id: 3,
+                title: "Intelligent Document Processing",
+                description: "Automated extraction, classification, and processing of documents using AI and machine learning.",
+                category: "AI",
+                tags: ["Document AI", "Automation", "Azure Form Recognizer"],
+                icon: "fas fa-file-alt"
+            },
+            {
+                id: 4,
+                title: "Visual Assistant with Gen AI",
+                description: "AI-powered visual recognition system that can analyze images and provide contextual insights.",
+                category: "AI",
+                tags: ["Computer Vision", "Generative AI", "Azure Cognitive Services"],
+                icon: "fas fa-eye"
+            },
+            {
+                id: 5,
+                title: "Real-time Multimedia Analysis",
+                description: "Process and analyze video and audio streams in real-time for content moderation, transcription, and insights.",
+                category: "AI",
+                tags: ["Real-time", "Video Analysis", "Azure Media Services"],
+                icon: "fas fa-video"
+            },
+            {
+                id: 6,
+                title: "Enterprise Data Warehousing",
+                description: "Modern data warehouse solution for consolidating enterprise data sources and enabling analytics.",
+                category: "Data",
+                tags: ["Data Warehouse", "Analytics", "Azure Synapse"],
+                icon: "fas fa-database"
+            },
+            {
+                id: 7,
+                title: "Safe Travel Agent via Teams",
+                description: "Integrated travel assistant within Teams that provides safety alerts, travel recommendations, and booking.",
+                category: "Agent",
+                tags: ["Teams", "Travel", "Safety"],
+                icon: "fas fa-plane"
+            },
+            {
+                id: 8,
+                title: "Applicant Shortlist Agent",
+                description: "AI-driven recruitment assistant that screens resumes and shortlists candidates based on job requirements.",
+                category: "AI",
+                tags: ["HR", "Recruitment", "AI Agent"],
+                icon: "fas fa-user-tie"
+            },
+            {
+                id: 9,
+                title: "Stock Monitoring on Microsoft Fabric",
+                description: "Real-time stock monitoring and alerting system built on Microsoft Fabric for financial analytics.",
+                category: "Fabric",
+                tags: ["Microsoft Fabric", "Real-time", "Financial"],
+                icon: "fas fa-chart-line"
+            },
+            {
+                id: 10,
+                title: "Retail Natural-Language Search Agent",
+                description: "Natural language search interface for retail product catalogs with semantic understanding.",
+                category: "Retail",
+                tags: ["Retail", "Natural Language", "Search"],
+                icon: "fas fa-search"
+            },
+            {
+                id: 11,
+                title: "Real-Time Retail Insights with Fabric & Cosmos DB",
+                description: "Real-time analytics platform for retail using Microsoft Fabric and Cosmos DB for instant insights.",
+                category: "Retail",
+                tags: ["Retail", "Microsoft Fabric", "Cosmos DB", "Real-time"],
+                icon: "fas fa-shopping-cart"
+            },
+            {
+                id: 12,
+                title: "Retail Decisions and Insights Using Fabric Medallion Architecture",
+                description: "End-to-end retail analytics using Fabric's medallion architecture for bronze, silver, and gold data layers.",
+                category: "Retail",
+                tags: ["Retail", "Medallion Architecture", "Microsoft Fabric"],
+                icon: "fas fa-chart-bar"
+            },
+            {
+                id: 13,
+                title: "Personalized Autonomous Shopping Agent",
+                description: "AI shopping assistant that learns user preferences and autonomously suggests products and deals.",
+                category: "Retail",
+                tags: ["Retail", "Personalization", "Autonomous Agent"],
+                icon: "fas fa-robot"
+            },
+            {
+                id: 14,
+                title: "Autonomous Copilot for IT Support",
+                description: "Autonomous AI assistant for IT support that can troubleshoot, diagnose, and resolve common issues.",
+                category: "Agent",
+                tags: ["IT Support", "Autonomous", "Copilot"],
+                icon: "fas fa-headset"
+            },
+            {
+                id: 15,
+                title: "Custom E-commerce Support Agent (PostgreSQL)",
+                description: "Customizable support agent for e-commerce platforms with PostgreSQL backend for order and customer data.",
+                category: "Retail",
+                tags: ["E-commerce", "PostgreSQL", "Support Agent"],
+                icon: "fas fa-store"
+            },
+            {
+                id: 16,
+                title: "Document Intelligence for Text Extraction in Fabric",
+                description: "Document processing pipeline within Microsoft Fabric for intelligent text extraction and analysis.",
+                category: "Fabric",
+                tags: ["Document Intelligence", "Microsoft Fabric", "Text Extraction"],
+                icon: "fas fa-file-contract"
+            },
+            {
+                id: 17,
+                title: "Sales Quote to Project Contract in D365 Project Ops",
+                description: "Automated workflow from sales quote generation to project contract creation in Dynamics 365 Project Operations.",
+                category: "Business",
+                tags: ["Dynamics 365", "Project Ops", "Automation"],
+                icon: "fas fa-file-signature"
+            },
+            {
+                id: 18,
+                title: "Data Governance with Microsoft Purview",
+                description: "Comprehensive data governance solution using Microsoft Purview for data discovery, classification, and compliance.",
+                category: "Data",
+                tags: ["Data Governance", "Microsoft Purview", "Compliance"],
+                icon: "fas fa-shield-alt"
+            },
+            {
+                id: 19,
+                title: "Fabric Lakehouse Data Security with Purview",
+                description: "Securing Fabric lakehouse data assets with Microsoft Purview for access control and sensitive data protection.",
+                category: "Fabric",
+                tags: ["Microsoft Fabric", "Lakehouse", "Security", "Purview"],
+                icon: "fas fa-lock"
+            },
+            {
+                id: 20,
+                title: "PowerApps and SAP Integration for Customer Service",
+                description: "Seamless integration between PowerApps and SAP for enhanced customer service workflows and data access.",
+                category: "Integration",
+                tags: ["PowerApps", "SAP", "Integration", "Customer Service"],
+                icon: "fas fa-exchange-alt"
+            }
+        ];
+
+        // Initialize the page with all scenarios
+        function renderScenarios(filter = 'all') {
+            const container = document.getElementById('scenariosContainer');
+            container.innerHTML = '';
+            
+            const filteredScenarios = scenarios.filter(scenario => {
+                if (filter === 'all') return true;
+                if (filter === 'ai') return scenario.category === 'AI' || scenario.tags.some(tag => tag.includes('AI'));
+                if (filter === 'fabric') return scenario.category === 'Fabric' || scenario.tags.some(tag => tag.includes('Fabric'));
+                if (filter === 'retail') return scenario.category === 'Retail' || scenario.tags.some(tag => tag.includes('Retail'));
+                if (filter === 'agent') return scenario.category === 'Agent' || scenario.tags.some(tag => tag.includes('Agent'));
+                return true;
+            });
+            
+            filteredScenarios.forEach(scenario => {
+                const card = document.createElement('div');
+                card.className = 'scenario-card';
+                card.dataset.id = scenario.id;
+                card.dataset.category = scenario.category.toLowerCase();
+                
+                // Determine tag classes
+                const tagHTML = scenario.tags.map(tag => {
+                    let className = 'tag';
+                    if (tag.includes('AI') || tag.includes('Generative')) className += ' ai-tag';
+                    if (tag.includes('Fabric')) className += ' fabric-tag';
+                    return `<span class="${className}">${tag}</span>`;
+                }).join('');
+                
+                card.innerHTML = `
+                    <div class="scenario-number">${scenario.id}</div>
+                    <div class="scenario-content">
+                        <div class="scenario-icon">
+                            <i class="${scenario.icon}"></i>
+                        </div>
+                        <h3 class="scenario-title">${scenario.title}</h3>
+                        <div class="scenario-details">
+                            <p>${scenario.description}</p>
+                        </div>
+                        <div class="tech-tags">
+                            ${tagHTML}
+                        </div>
+                        <div class="category">${scenario.category} Solution</div>
+                    </div>
+                `;
+                
+                // Add click event to expand/collapse details
+                card.addEventListener('click', function() {
+                    this.classList.toggle('expanded');
+                });
+                
+                container.appendChild(card);
+            });
+            
+            // Update stats based on filtered scenarios
+            updateStats(filteredScenarios.length);
+        }
+        
+        // Update stats based on visible scenarios
+        function updateStats(count) {
+            const statsContainer = document.querySelector('.stats');
+            if (statsContainer) {
+                const statNumber = statsContainer.querySelector('.stat-number');
+                if (statNumber) {
+                    statNumber.textContent = count;
+                }
+            }
+        }
+        
+        // Filter functionality
+        document.querySelectorAll('.filter-btn').forEach(button => {
+            button.addEventListener('click', function() {
+                // Remove active class from all buttons
+                document.querySelectorAll('.filter-btn').forEach(btn => {
+                    btn.classList.remove('active');
+                });
+                
+                // Add active class to clicked button
+                this.classList.add('active');
+                
+                // Get filter value
+                const filter = this.dataset.filter;
+                
+                // Render scenarios with filter
+                renderScenarios(filter);
+            });
+        });
+        
+        // Initialize page
+        document.addEventListener('DOMContentLoaded', function() {
+            renderScenarios();
+        });
+    </script>
+</body>
+</html>
